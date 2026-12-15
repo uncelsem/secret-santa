@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Тайный Санта — жеребьёвка</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="snow" aria-hidden="true"></div>
+
+  <!-- Экран организатора -->
+  <main id="setup" class="card" hidden>
+    <h1>🎅 Тайный Санта</h1>
+    <p class="muted">Добавьте участников, нажмите «Провести жеребьёвку» и разошлите каждому его личную ссылку. Организатор не увидит, кто кому дарит.</p>
+
+    <label>Название события
+      <input id="event" placeholder="Новый год в офисе 2027" maxlength="80">
+    </label>
+    <label>Бюджет подарка (необязательно)
+      <input id="budget" placeholder="до 2000 ₽" maxlength="40">
+    </label>
+
+    <h2>Участники</h2>
+    <form id="add-form" class="row">
+      <input id="name" placeholder="Имя участника" maxlength="40" autocomplete="off">
+      <button type="submit">Добавить</button>
+    </form>
+    <ul id="people" class="list"></ul>
+
+    <h2>Исключения <span class="muted small">(например, пары — не дарят друг другу)</span></h2>
+    <div class="row">
+      <select id="ex-a"></select>
+      <span>↔</span>
+      <select id="ex-b"></select>
+      <button type="button" id="add-ex">Добавить</button>
+    </div>
+    <ul id="exclusions" class="list"></ul>
+
+    <label class="check"><input type="checkbox" id="no-mutual"> Без взаимных пар (A→B и B→A одновременно)</label>
+
+    <p id="error" class="error" role="alert"></p>
+    <button id="run" class="primary">🎲 Провести жеребьёвку</button>
+
+    <section id="results" hidden>
+      <h2>Личные ссылки</h2>
+      <p class="muted">Отправьте каждому участнику <b>только его</b> ссылку. Не открывайте чужие ссылки — иначе секрет раскроется 🙂</p>
+      <ul id="links" class="list links"></ul>
+      <button id="copy-all" type="button">Скопировать все ссылки</button>
+    </section>
+  </main>
+
+  <!-- Экран участника -->
+  <main id="reveal" class="card center" hidden>
+    <p class="muted" id="r-event"></p>
+    <h1 id="r-hello"></h1>
+    <p id="r-hint">Нажмите на подарок, чтобы узнать, кому вы дарите</p>
+    <button id="gift" class="gift" aria-label="Открыть подарок">🎁</button>
+    <div id="r-answer" hidden>
+      <p>Вы — Тайный Санта для</p>
+      <p class="big" id="r-name"></p>
+      <p class="muted" id="r-budget"></p>
+    </div>
+    <p class="small"><a href="./">Устроить свою жеребьёвку</a></p>
+  </main>
+
+  <footer class="small muted">Работает полностью в браузере — данные никуда не отправляются.</footer>
+
+  <script src="draw.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
